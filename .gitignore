@@ -1,0 +1,34 @@
+# Build directories
+build/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Generated binaries
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Test executables
+test_*
+*_test
+
+# Coverage files
+*.gcda
+*.gcno
+*.gcov
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
