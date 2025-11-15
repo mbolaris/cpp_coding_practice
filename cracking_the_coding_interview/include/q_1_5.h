@@ -11,6 +11,15 @@
 #include <string>
 
 namespace q_1_5 {
+
+/**
+ * Checks if two strings are one edit (or zero edits) away from each other.
+ * An edit can be: insert a character, remove a character, or replace a character.
+ * Time complexity: O(n), Space complexity: O(1)
+ * @param str1 First string to compare
+ * @param str2 Second string to compare
+ * @return true if the strings are one or zero edits away, false otherwise
+ */
 bool IsOneEditAway(const std::string& str1, const std::string& str2) {
     if ((str1.length() < str2.length()) ? (str2.length() - str1.length())
                                         : (str1.length() - str2.length()) > 1) {

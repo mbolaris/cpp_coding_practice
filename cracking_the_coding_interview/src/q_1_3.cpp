@@ -14,23 +14,36 @@
 
 namespace q_1_3 {
 void Urlify(char str[]) {
-    size_t newLen = strlen(str);
+    // Cache strlen to avoid O(n²) complexity from repeated calls
+    const size_t originalLen = strlen(str);
 
-    for (size_t i = 0; i < strlen(str); i++) {
+    if (originalLen == 0) {
+        return;
+    }
+
+    // Calculate new length by counting spaces
+    size_t spaceCount = 0;
+    for (size_t i = 0; i < originalLen; i++) {
         if (str[i] == ' ') {
-            newLen += 2;
+            spaceCount++;
         }
     }
 
-    size_t writeIndex = newLen - 1;
+    // Each space becomes %20 (adds 2 extra chars)
+    const size_t newLen = originalLen + (spaceCount * 2);
 
-    for (int i = static_cast<int>(strlen(str)) - 1; i >= 0; i--) {
+    // Null terminate the new string
+    str[newLen] = '\0';
+
+    // Work backwards to avoid overwriting
+    size_t writeIndex = newLen;
+    for (int i = static_cast<int>(originalLen) - 1; i >= 0; i--) {
         if (str[i] == ' ') {
-            str[writeIndex--] = '0';
-            str[writeIndex--] = '2';
-            str[writeIndex--] = '%';
+            str[--writeIndex] = '0';
+            str[--writeIndex] = '2';
+            str[--writeIndex] = '%';
         } else {
-            str[writeIndex--] = str[i];
+            str[--writeIndex] = str[i];
         }
     }
 }
