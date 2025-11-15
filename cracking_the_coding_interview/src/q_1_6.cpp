@@ -16,22 +16,30 @@
 namespace q_1_6 {
 
 std::string Compress(const std::string& str) {
-    int runLength = 0;
-    char lastChar = str[0];
-    std::string newString;
+    // Handle empty string
+    if (str.empty()) {
+        return str;
+    }
 
-    for (size_t i = 0; i < str.length(); i++) {
+    std::string newString;
+    newString.reserve(str.length()); // Pre-allocate to avoid reallocations
+
+    int runLength = 1;
+    char lastChar = str[0];
+
+    for (size_t i = 1; i < str.length(); i++) {
         if (str[i] == lastChar) {
             runLength++;
         } else {
-            newString += str[i - runLength];
+            newString += lastChar;
             newString += std::to_string(runLength);
+            lastChar = str[i];
             runLength = 1;
         }
-        lastChar  = str[i];
     }
 
-    newString += str[str.length() - runLength];
+    // Append the last run
+    newString += lastChar;
     newString += std::to_string(runLength);
 
     if (newString.length() < str.length()) {

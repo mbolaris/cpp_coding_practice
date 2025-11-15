@@ -12,21 +12,22 @@
  *
  */
 
-#include <unordered_map>
-#include <string>
-
 #include "../include/q_1_4.h"
+
+#include <cctype>
+#include <string>
+#include <unordered_map>
 
 namespace q_1_4 {
 
-bool IsPalindromePermutation(std::string str) {
+bool IsPalindromePermutation(const std::string& str) {
     std::unordered_map<int, int> charCounts;
     int oddCount = 0;
     for (char c : str) {
-        if (isalpha(c)) {
-            charCounts[tolower(c)]++;
+        if (std::isalpha(static_cast<unsigned char>(c))) {
+            charCounts[std::tolower(static_cast<unsigned char>(c))]++;
 
-            if (charCounts[tolower(c)] % 2) {
+            if (charCounts[std::tolower(static_cast<unsigned char>(c))] % 2) {
                 oddCount++;
             } else {
                 oddCount--;
